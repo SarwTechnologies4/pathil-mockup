@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathil Holidays - Discover, Book & Customize Travel Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#1a73e8',       /* Clean, high-converting Google/Gemini Blue */
+                            blueLight: '#e8f0fe',  /* Warm subtle pastel background highlight */
+                            blueDark: '#1557b0',   /* Deep hover/active blue */
+                            accent: '#F59E0B',     /* Amber Warning accent */
+                            slate: '#0F172A',
+                            travel: '#1a73e8',     
+                            hotels: '#EC4899',     
+                            cabs: '#10B981',       
+                            airlines: '#0ea5e9'    
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .floating-card-shadow {
+            box-shadow: 0 8px 30px rgb(0, 0, 0, 0.04);
+        }
+        .dark .floating-card-shadow {
+            box-shadow: 0 8px 30px rgb(0, 0, 0, 0.25);
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.22);
+        }
+        .dark .glassmorphism {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.45);
+        }
+        .search-input-cell {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            transition: background 0.2s ease;
+        }
+        .dark .search-input-cell {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+        .search-input-cell:hover,
+        .search-input-cell:focus-within {
+            background: rgba(241, 245, 249, 0.7);
+            box-shadow: none;
+            border: none;
+        }
+        .dark .search-input-cell:hover,
+        .dark .search-input-cell:focus-within {
+            background: rgba(51, 65, 85, 0.45);
+            box-shadow: none;
+            border: none;
+        }
+        @media (min-width: 1280px) {
+            .search-field-divider {
+                border-right: 1px solid rgba(226, 232, 240, 0.9);
+            }
+            .dark .search-field-divider {
+                border-right-color: rgba(71, 85, 105, 0.7);
+            }
+        }
+        .hero-readability-overlay {
+            background:
+                radial-gradient(ellipse 85% 55% at 50% 28%, rgba(0, 0, 0, 0.45) 0%, transparent 70%),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.2) 35%, transparent 65%),
+                linear-gradient(to top, rgba(248, 250, 252, 0.55) 0%, rgba(248, 250, 252, 0.18) 18%, transparent 42%);
+        }
+        .dark .hero-readability-overlay {
+            background:
+                radial-gradient(ellipse 85% 55% at 50% 28%, rgba(0, 0, 0, 0.55) 0%, transparent 70%),
+                linear-gradient(to bottom, rgba(2, 6, 23, 0.65) 0%, rgba(2, 6, 23, 0.25) 35%, transparent 65%),
+                linear-gradient(to top, rgba(2, 6, 23, 0.7) 0%, rgba(2, 6, 23, 0.25) 22%, transparent 48%);
+        }
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background-color: #0f172a;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-color: #0f172a;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            opacity: 0;
+            transition: opacity 1.4s ease-in-out;
+            will-change: opacity;
+        }
+        .hero-slide.is-active {
+            opacity: 1;
+        }
+        .hero-section {
+            min-height: clamp(640px, 82vh, 900px);
+        }
+        .hero-slider-btn {
+            transition: all 0.25s ease;
+        }
+        .hero-slider-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: scale(1.06);
+        }
+        .hero-slider-dot {
+            transition: all 0.3s ease;
+        }
+        .hero-slider-dot.is-active {
+            width: 1.75rem;
+            background-color: #f59e0b;
+        }
+        .search-widget-grid > * {
+            min-width: 0;
+        }
+        .glow-badge {
+            background: linear-gradient(135deg, #f43f5e 0%, #f97316 100%);
+            box-shadow: 0 2px 8px rgba(244, 63, 94, 0.25);
+        }
+        .book-now-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1a73e8 45%, #1557b0 100%);
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 16px rgba(26, 115, 232, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            padding: 0.55rem 0.9rem;
+            line-height: 1.2;
+            transition: all 0.25s ease;
+        }
+        .book-now-card:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1557b0 100%);
+            box-shadow: 0 6px 22px rgba(26, 115, 232, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .book-now-card:active {
+            transform: scale(0.97);
+        }
+        .package-card-title,
+        .destination-card-title {
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+        .package-card-title {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 2.5rem;
+            font-size: 1.125rem;
+            color: #0f172a;
+        }
+        .dark .package-card-title {
+            color: #f8fafc;
+        }
+        .destination-card-title {
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+        .package-card-meta {
+            padding-left: 0;
+        }
+        .package-card-meta i,
+        .package-card-stat i {
+            stroke-width: 2;
+        }
+        .package-card-stat {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            text-align: left;
+            min-width: 0;
+        }
+        .theme-pill {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .theme-pill:hover {
+            transform: scale(1.03);
+        }
+        nav {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .nav-tab-inactive {
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .dark .nav-tab-inactive {
+            color: #e2e8f0;
+        }
+        .nav-sub-link {
+            color: #334155;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+        .dark .nav-sub-link {
+            color: #cbd5e1;
+        }
+        .nav-sub-link-active {
+            color: #1a73e8;
+            font-weight: 700;
+        }
+        .dark .nav-sub-link-active {
+            color: #ffffff;
+        }
+        .package-card {
+            width: 100%;
+            min-height: 100%;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+        }
+        .package-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+        }
+        .dark .package-card:hover {
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+        }
+        .package-carousel-viewport {
+            overflow: hidden;
+        }
+        .package-carousel-track {
+            display: flex;
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .package-carousel-slide {
+            min-width: 100%;
+            width: 100%;
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+        @media (min-width: 640px) {
+            .package-carousel-slide {
+                gap: 2rem;
+            }
+        }
+        .package-carousel-card-slot {
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .package-carousel-card-slot.is-spacer {
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .package-card-body {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .carousel-nav-btn {
+            transition: all 0.2s ease;
+        }
+        .carousel-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .carousel-nav-btn:not(:disabled):hover {
+            transform: scale(1.08);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1a73e8 45%, #1557b0 100%);
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 16px rgba(26, 115, 232, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.25s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1557b0 100%);
+            box-shadow: 0 6px 22px rgba(26, 115, 232, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+    </style>
+    <script>
+        (function () {
+            const saved = localStorage.getItem('pathil-theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-brand-blue selection:text-white transition-colors duration-300">
+
+    <!-- PRIMARY NAVIGATION HEADER (Static Brand Hub) -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-slate-900 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchServiceContext('travel')">
+                    <div class="relative w-9 h-9 bg-gradient-to-tr from-brand-blue to-blue-400 rounded-xl flex items-center justify-center text-white shadow-md transition-transform group-hover:scale-105">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 20L12 4L20 20H4Z" class="opacity-40" />
+                            <path d="M8 20L14 8L20 20H8" fill="#F59E0B" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl tracking-tight text-slate-950 dark:text-white leading-none">Pathil</span>
+                        <span class="text-[9px] font-extrabold tracking-[0.22em] text-amber-600 dark:text-amber-400 uppercase mt-0.5">Holidays</span>
+                    </div>
+                </div>
+
+                <!-- Central Context Switching Controls (Core Services switcher) -->
+                <div class="hidden md:flex space-x-1 items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                    <button onclick="switchServiceContext('travel')" id="core-tab-travel" class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-white dark:bg-slate-700 shadow-sm text-brand-blue dark:text-white">
+                        <i data-lucide="compass" class="w-4 h-4"></i> Travel
+                    </button>
+                    <button onclick="switchServiceContext('hotels')" id="core-tab-hotels" class="nav-tab-inactive flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm transition-all duration-300 hover:text-brand-blue dark:hover:text-white">
+                        <i data-lucide="hotel" class="w-4 h-4"></i> Hotels
+                    </button>
+                    <button onclick="switchServiceContext('cabs')" id="core-tab-cabs" class="nav-tab-inactive flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm transition-all duration-300 hover:text-brand-blue dark:hover:text-white">
+                        <i data-lucide="car" class="w-4 h-4"></i> Cabs
+                    </button>
+                    <button onclick="switchServiceContext('airlines')" id="core-tab-airlines" class="nav-tab-inactive flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm transition-all duration-300 hover:text-brand-blue dark:hover:text-white">
+                        <i data-lucide="plane" class="w-4 h-4"></i> Flights
+                    </button>
+                </div>
+
+                <!-- Utilities (Theme, currency, customized quotes) -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="toggleDarkMode()" class="theme-pill p-2 rounded-xl bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-200/70 dark:border-slate-700/70 shadow-sm text-slate-600 dark:text-amber-400" aria-label="Toggle dark mode">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+
+                    <button type="button" class="btn-primary relative hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i> My Itinerary
+                    </button>
+
+                    <button class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DYNAMIC CONTEXTUAL SUB-NAVBAR -->
+        <div class="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- 1. Travel Sub-Nav Options -->
+                <div id="sub-nav-travel" class="flex items-center justify-between py-3 overflow-x-auto custom-scrollbar whitespace-nowrap">
+                    <div class="flex items-center space-x-6 text-sm">
+                        <button onclick="filterTravel('all')" class="nav-sub-link-active hover:text-brand-blue dark:hover:text-white transition-colors py-1 border-b-2 border-brand-blue active-sub-link">All Travel</button>
+                        <button onclick="filterTravel('group')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Group Tours</button>
+                        <button onclick="filterTravel('nepal')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Nepal Treks</button>
+                        <button onclick="filterTravel('india')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">India Special</button>
+                        <button onclick="filterTravel('religious')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Religious Yatras</button>
+                    </div>
+                    <div class="hidden lg:flex items-center gap-4">
+                        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-blue"></i> Govt Registered Agency</span>
+                        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="help-circle" class="w-3.5 h-3.5 text-brand-blue"></i> 24/7 Support</span>
+                    </div>
+                </div>
+
+                <!-- 2. Hotels Sub-Nav Options (Hidden initially) -->
+                <div id="sub-nav-hotels" class="hidden flex items-center justify-between py-3 overflow-x-auto custom-scrollbar whitespace-nowrap">
+                    <div class="flex items-center space-x-6 text-sm">
+                        <button onclick="filterHotels('all')" class="nav-sub-link-active hover:text-brand-blue dark:hover:text-white transition-colors py-1 border-b-2 border-brand-blue active-sub-link">All Lodgings</button>
+                        <button onclick="filterHotels('resorts')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Luxury Resorts</button>
+                        <button onclick="filterHotels('heritage')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Boutique Heritage</button>
+                        <button onclick="filterHotels('homestays')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Homestays & Villas</button>
+                        <button onclick="filterHotels('budget')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Budget Comfort</button>
+                    </div>
+                    <div class="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        <span class="flex items-center gap-1.5"><i data-lucide="star" class="w-3.5 h-3.5 text-brand-blue"></i> Best Price Assured</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="x" class="w-3.5 h-3.5 text-brand-blue"></i> Free Cancellations</span>
+                    </div>
+                </div>
+
+                <!-- 3. Cabs Sub-Nav Options (Hidden initially) -->
+                <div id="sub-nav-cabs" class="hidden flex items-center justify-between py-3 overflow-x-auto custom-scrollbar whitespace-nowrap">
+                    <div class="flex items-center space-x-6 text-sm">
+                        <button onclick="filterCabs('all')" class="nav-sub-link-active hover:text-brand-blue dark:hover:text-white transition-colors py-1 border-b-2 border-brand-blue active-sub-link">All Vehicles</button>
+                        <button onclick="filterCabs('self')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Self Driving Rentals</button>
+                        <button onclick="filterCabs('chauffeur')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Chauffeur Driven</button>
+                        <button onclick="filterCabs('airport')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Airport Pickups</button>
+                        <button onclick="filterCabs('outstation')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Outstation Routes</button>
+                    </div>
+                    <div class="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-brand-blue"></i> On-Time Guarantee</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="shield" class="w-3.5 h-3.5 text-brand-blue"></i> Sanitized Fleets</span>
+                    </div>
+                </div>
+
+                <!-- 4. Flights Sub-Nav Options (Hidden initially) -->
+                <div id="sub-nav-airlines" class="hidden flex items-center justify-between py-3 overflow-x-auto custom-scrollbar whitespace-nowrap">
+                    <div class="flex items-center space-x-6 text-sm">
+                        <button onclick="filterFlights('all')" class="nav-sub-link-active hover:text-brand-blue dark:hover:text-white transition-colors py-1 border-b-2 border-brand-blue active-sub-link">All Routes</button>
+                        <button onclick="filterFlights('domestic')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Domestic Flights</button>
+                        <button onclick="filterFlights('international')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">International Flights</button>
+                        <button onclick="filterFlights('deals')" class="nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1">Special Deals</button>
+                    </div>
+                    <div class="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        <span class="flex items-center gap-1.5"><i data-lucide="tag" class="w-3.5 h-3.5 text-brand-blue"></i> Instant E-Ticketing</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="percent" class="w-3.5 h-3.5 text-brand-blue"></i> No Booking Fees</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Notification System -->
+    <div id="toast" class="fixed top-20 right-6 z-50 transform translate-y-[-20px] opacity-0 pointer-events-none transition-all duration-300 bg-slate-900/95 dark:bg-white text-white dark:text-slate-950 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold max-w-sm">
+        <div id="toast-icon-bg" class="p-1 bg-brand-blue text-white rounded-lg"><i data-lucide="check" class="w-4 h-4"></i></div>
+        <span id="toast-message">Action Completed!</span>
+    </div>
+
+    <!-- MAIN CONTEXTUAL HERO SECTION -->
+    <header class="hero-section relative flex items-center justify-center overflow-hidden bg-slate-950">
+        <!-- Hero image slider — Himalayan & spiritual scenes -->
+        <div class="hero-slider" id="hero-slider" aria-hidden="true">
+            <div class="hero-slide is-active" data-slide="0" style="background-image: url('https://images.unsplash.com/photo-1755621089875-946937e8b609?q=88&w=2560&h=1400&fit=crop&crop=entropy&auto=format'); background-position: center 45%;"></div>
+            <div class="hero-slide" data-slide="1" style="background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?q=88&w=2560&h=1400&fit=crop&crop=entropy&auto=format'); background-position: center 50%;"></div>
+            <div class="hero-slide" data-slide="2" style="background-image: url('https://images.unsplash.com/photo-1580636500333-b2bb4cd0f063?q=88&w=2560&h=1400&fit=crop&crop=entropy&auto=format'); background-position: center 42%;"></div>
+            <div class="hero-slide" data-slide="3" style="background-image: url('https://images.unsplash.com/photo-1751932140438-5916e27d0352?q=88&w=2560&h=1400&fit=crop&crop=entropy&auto=format'); background-position: center 38%;"></div>
+            <div class="absolute inset-0 hero-readability-overlay pointer-events-none"></div>
+        </div>
+
+        <!-- Slider arrows -->
+        <button type="button" onclick="prevHeroSlide()" class="hero-slider-btn absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/25 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center" aria-label="Previous hero image">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button" onclick="nextHeroSlide()" class="hero-slider-btn absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/25 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center" aria-label="Next hero image">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 text-center pt-10 sm:pt-12 pb-16 sm:pb-20">
+            <span id="hero-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-900/35 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold tracking-[0.18em] uppercase mb-6 shadow-lg">
+                <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Pathil Holidays
+            </span>
+            <h1 id="hero-heading" class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-[1.1] mb-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
+                BOOK YOUR <span class="text-amber-400 italic font-normal">TRAVEL</span>
+            </h1>
+            <p id="hero-subtext" class="max-w-2xl mx-auto text-sm sm:text-base text-slate-100/95 font-light mb-10 leading-relaxed drop-shadow-sm">
+                Explore our premium handpicked travel itineraries. Add lodgings and transit to bundle more savings instantly.
+            </p>
+
+            <!-- CONTEXTUAL SEARCH ENGINE BLOCK — sleek floating bar -->
+            <div id="search-widget-card" class="w-full max-w-3xl mx-auto glassmorphism p-1.5 sm:p-2 rounded-2xl xl:rounded-full transition-all duration-300">
+                <form id="context-booking-form" onsubmit="handleWidgetSearch(event)">
+                    <div class="search-widget-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-1 sm:gap-0 items-stretch" id="hero-fields-grid">
+                        <!-- Column 1: Destination Selector -->
+                        <div class="search-input-cell search-field-divider flex items-center gap-2.5 px-4 py-2.5 xl:py-2 rounded-xl xl:rounded-full text-left sm:col-span-1 xl:col-span-4">
+                            <i id="input-icon-left-1" data-lucide="map-pin" class="w-4 h-4 text-brand-blue shrink-0"></i>
+                            <div class="flex-grow min-w-0 text-left">
+                                <label id="input-lbl-1" class="block text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider leading-none mb-0.5">Destination</label>
+                                <input type="text" id="input-field-1" placeholder="Where are you exploring?" required class="bg-transparent border-none outline-none text-sm font-medium text-slate-800 dark:text-white placeholder:text-slate-400 w-full focus:ring-0 p-0">
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Date Selector -->
+                        <div class="search-input-cell search-field-divider flex items-center gap-2.5 px-4 py-2.5 xl:py-2 rounded-xl xl:rounded-full text-left sm:col-span-1 xl:col-span-3">
+                            <i data-lucide="calendar" class="w-4 h-4 text-brand-blue shrink-0"></i>
+                            <div class="flex-grow min-w-0 text-left">
+                                <label id="input-lbl-2" class="block text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider leading-none mb-0.5">Travel Date</label>
+                                <input type="date" id="input-field-2" required class="bg-transparent border-none outline-none text-sm font-medium text-slate-800 dark:text-white w-full focus:ring-0 p-0">
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Group Size -->
+                        <div class="search-input-cell flex items-center gap-2.5 px-4 py-2.5 xl:py-2 rounded-xl xl:rounded-full text-left sm:col-span-1 xl:col-span-3">
+                            <i id="input-icon-left-3" data-lucide="users" class="w-4 h-4 text-brand-blue shrink-0"></i>
+                            <div class="flex-grow min-w-0 text-left">
+                                <label id="input-lbl-3" class="block text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider leading-none mb-0.5">Group Size</label>
+                                <select id="input-field-3" class="bg-transparent border-none outline-none text-sm font-medium text-slate-800 dark:text-white w-full focus:ring-0 p-0 cursor-pointer appearance-none">
+                                    <option value="1">1 Person</option>
+                                    <option value="2" selected>2 People</option>
+                                    <option value="4">4+ People</option>
+                                    <option value="group">Large Group</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Search button -->
+                        <div class="sm:col-span-1 xl:col-span-2 flex items-center p-0.5 sm:p-0 sm:pl-1">
+                            <button type="submit" id="widget-search-btn" class="btn-primary w-full h-11 rounded-full text-xs hover:scale-[1.02] flex items-center justify-center gap-1.5 px-4">
+                                <i data-lucide="search" class="w-3.5 h-3.5"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Hero slider dots — pinned to bottom of hero image -->
+        <div id="hero-slider-dots" class="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex justify-center items-center gap-2.5" role="tablist" aria-label="Hero image slides">
+            <button type="button" onclick="goToHeroSlide(0)" class="hero-slider-dot is-active h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 shadow-sm" aria-label="Slide 1: Prayer Flags" aria-selected="true"></button>
+            <button type="button" onclick="goToHeroSlide(1)" class="hero-slider-dot h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 shadow-sm" aria-label="Slide 2: Himalayan Temple" aria-selected="false"></button>
+            <button type="button" onclick="goToHeroSlide(2)" class="hero-slider-dot h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 shadow-sm" aria-label="Slide 3: Kathmandu Temples" aria-selected="false"></button>
+            <button type="button" onclick="goToHeroSlide(3)" class="hero-slider-dot h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 shadow-sm" aria-label="Slide 4: Everest Panorama" aria-selected="false"></button>
+        </div>
+    </header>
+
+    <!-- DYNAMIC LISTING AREA (The TripAdvisor Experience) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative">
+        <!-- Main Service Listings Header -->
+        <div class="text-center mb-12">
+            <h2 id="listing-context-title" class="text-3xl sm:text-4.5xl font-serif font-bold text-slate-900 dark:text-white tracking-tight leading-tight">Our Most Popular Travel Packages</h2>
+            <div id="listing-context-bar" class="w-14 h-1 bg-brand-blue mx-auto mt-4 rounded-full transition-colors duration-300"></div>
+            <p id="listing-context-desc" class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto mt-4 text-sm font-light leading-relaxed">Discover handpicked travel experiences designed for comfort, adventure, and memorable journeys.</p>
+        </div>
+
+        <!-- LISTINGS CAROUSEL (max 1 row × 3 cards per slide) -->
+        <div class="package-carousel-wrapper">
+            <div class="package-carousel-viewport">
+                <div id="listings-grid" class="package-carousel-track">
+                    <!-- Dynamically populated carousel slides go here -->
+                </div>
+            </div>
+            <div id="listings-carousel-controls" class="package-carousel-controls flex justify-center items-center gap-5 mt-8">
+                <button type="button" class="carousel-nav-btn carousel-prev w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand-blue hover:text-white hover:border-brand-blue dark:hover:bg-brand-blue" onclick="slideCarousel('listings-grid', -1)" aria-label="Previous packages">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <span class="carousel-indicator text-sm font-semibold text-slate-600 dark:text-slate-300 min-w-[3.5rem] text-center tabular-nums">1 / 1</span>
+                <button type="button" class="carousel-nav-btn carousel-next w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand-blue hover:text-white hover:border-brand-blue dark:hover:bg-brand-blue" onclick="slideCarousel('listings-grid', 1)" aria-label="Next packages">
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION FOR RELIGIOUS TRAVEL -->
+        <div id="religious-travel-section" class="mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-white tracking-tight leading-tight">Our Religious Packages</h2>
+                <div class="w-14 h-1 bg-brand-blue mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto mt-4 text-sm font-light leading-relaxed">Explore sacred destinations with peaceful, well-organized pilgrimages focused on devotion and spiritual comfort.</p>
+            </div>
+            
+            <div class="package-carousel-wrapper">
+                <div class="package-carousel-viewport">
+                    <div id="religious-listings-grid" class="package-carousel-track">
+                        <!-- Dynamically populated carousel slides go here -->
+                    </div>
+                </div>
+                <div id="religious-carousel-controls" class="package-carousel-controls flex justify-center items-center gap-5 mt-8">
+                    <button type="button" class="carousel-nav-btn carousel-prev w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand-blue hover:text-white hover:border-brand-blue dark:hover:bg-brand-blue" onclick="slideCarousel('religious-listings-grid', -1)" aria-label="Previous religious packages">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="carousel-indicator text-sm font-semibold text-slate-600 dark:text-slate-300 min-w-[3.5rem] text-center tabular-nums">1 / 1</span>
+                    <button type="button" class="carousel-nav-btn carousel-next w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand-blue hover:text-white hover:border-brand-blue dark:hover:bg-brand-blue" onclick="slideCarousel('religious-listings-grid', 1)" aria-label="Next religious packages">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FINEST TOURIST DESTINATIONS -->
+    <section class="bg-white dark:bg-slate-900/40 py-20 border-t border-b border-slate-100 dark:border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-flex px-3.5 py-1 bg-blue-50 dark:bg-slate-800 text-brand-blue dark:text-blue-400 text-[10px] font-bold rounded-full uppercase tracking-widest mb-3">Exploring</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-slate-900 dark:text-white">Finest Tourist Destinations</h2>
+                <div class="w-14 h-1 bg-brand-blue mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto mt-4 text-sm font-light leading-relaxed">Browse our featured countries and pick a destination to explore available travel packages.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Nepal Card -->
+                <div onclick="switchServiceContext('travel'); filterTravel('nepal')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] floating-card-shadow cursor-pointer transition-all duration-300 hover:scale-[1.02]">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&auto=format&fit=crop" alt="Nepal Region" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <span class="px-3 py-1 rounded-full bg-brand-blue text-white text-[9px] font-bold uppercase tracking-wider mb-2 inline-block">14 Packages</span>
+                        <h3 class="destination-card-title">Nepal Specials</h3>
+                    </div>
+                </div>
+
+                <!-- Tibet Card -->
+                <div onclick="switchServiceContext('travel'); filterTravel('religious')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] floating-card-shadow cursor-pointer transition-all duration-300 hover:scale-[1.02]">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800&auto=format&fit=crop" alt="Tibet Region" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <span class="px-3 py-1 rounded-full bg-brand-blue text-white text-[9px] font-bold uppercase tracking-wider mb-2 inline-block">5 Packages</span>
+                        <h3 class="destination-card-title">Tibet Plateau</h3>
+                    </div>
+                </div>
+
+                <!-- India Card -->
+                <div onclick="switchServiceContext('travel'); filterTravel('india')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] floating-card-shadow cursor-pointer transition-all duration-300 hover:scale-[1.02]">
+                    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=800&auto=format&fit=crop" alt="India Region" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <span class="px-3 py-1 rounded-full bg-brand-blue text-white text-[9px] font-bold uppercase tracking-wider mb-2 inline-block">8 Packages</span>
+                        <h3 class="destination-card-title">India Routes</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="bg-slate-50 dark:bg-slate-950 py-20 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <span class="inline-flex px-3.5 py-1 bg-blue-50 dark:bg-slate-800 text-brand-blue dark:text-blue-400 text-[10px] font-bold rounded-full uppercase tracking-widest mb-3">Testimonials</span>
+            <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-white tracking-tight">Our Guests Love Us</h2>
+            <div class="w-14 h-1 bg-brand-blue mx-auto mt-4 rounded-full mb-12"></div>
+
+            <div class="relative bg-white dark:bg-slate-900 rounded-2xl p-8 sm:p-12 floating-card-shadow">
+                <div class="relative w-20 h-20 mx-auto mb-6">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop" alt="Mark Enderess" class="w-full h-full object-cover rounded-full border-2 border-slate-200 dark:border-slate-700 shadow-md" loading="lazy">
+                    <div class="absolute bottom-0 right-0 w-6 h-6 bg-brand-blue text-white rounded-full flex items-center justify-center text-xs shadow-sm">
+                        <i data-lucide="heart" class="w-3 h-3 fill-current"></i>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-1 mb-6 text-amber-400">
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+
+                <blockquote class="text-base sm:text-lg text-slate-600 dark:text-slate-300 italic font-light mb-6 leading-relaxed">
+                    "Our family trek to Annapurna was absolutely seamless. From the custom SUV rental that met us at the airport, to our private luxury hotels and flight tickets—Pathil Holidays synced everything perfectly under one single package itinerary. Simply beautiful support!"
+                </blockquote>
+                
+                <cite class="not-italic font-bold text-slate-950 dark:text-white text-base">Mark Enderess</cite>
+                <span class="block text-xs text-slate-400 mt-1 uppercase tracking-widest font-semibold">Adventure Enthusiast</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GET IN TOUCH / RE-STYLED CONTACT -->
+    <section id="contact-section" class="bg-white dark:bg-slate-900/35 py-20 border-t border-slate-100 dark:border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 items-center">
+                
+                <!-- Stacked Lake Graphic Element -->
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-xl z-10 border-4 border-white dark:border-slate-800">
+                        <img src="https://images.unsplash.com/photo-1501785888041-af3ba6b0c0b9?q=85&w=1200&auto=format&fit=crop" alt="Mountain lake reflection" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="absolute inset-0 bg-blue-600/10 rounded-3xl translate-x-4 translate-y-4 -z-0"></div>
+                </div>
+
+                <!-- Modern Input Form -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 sm:p-10 floating-card-shadow">
+                    <span class="text-brand-blue dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-2 block">Contact</span>
+                    <h2 class="text-3.5xl font-serif font-bold text-slate-900 dark:text-white tracking-tight mb-4">Plan Your Custom Journey</h2>
+                    <p class="text-slate-500 dark:text-slate-400 font-light text-sm mb-8 leading-relaxed">Got custom route plans or specific hotel standards you prefer? Send us your brief, and we'll draft your detailed itinerary quote within 2 hours.</p>
+
+                    <form class="space-y-5" onsubmit="event.preventDefault(); showCustomToast('Message Sent Successfully!', 'check', 'travel')">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">First Name</label>
+                                <input type="text" required placeholder="John" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-brand-blue">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">Last Name</label>
+                                <input type="text" required placeholder="Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-brand-blue">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">Phone number</label>
+                            <div class="flex">
+                                <span class="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 text-xs font-bold">
+                                    +977
+                                </span>
+                                <input type="tel" required placeholder="9851126531" class="w-full px-4 py-3 rounded-r-xl border border-slate-200 dark:border-slate-700 bg-transparent text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-brand-blue">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">Email address</label>
+                            <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-brand-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">Your Message / Itinerary details</label>
+                            <textarea rows="4" required placeholder="Explain locations, dates and specific cabs/flight expectations..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-brand-blue"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full py-4 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> Send your message
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-300 pt-20 pb-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                
+                <!-- Info Column -->
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-brand-blue rounded-lg flex items-center justify-center text-slate-950 font-bold">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M4 20L12 4L20 20H4Z" />
+                            </svg>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-white tracking-wide">Pathil <span class="text-amber-400">Holidays</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-light leading-relaxed">Your trusted partner for tours, trekking, hotels, flights, and travel packages across Nepal, India and beyond.</p>
+                    <div class="space-y-2.5 text-xs text-slate-400 font-light">
+                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-blue"></i> Subidhanagar-32, Tinkune, Kathmandu</div>
+                        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-blue"></i> +977 9851126531</div>
+                        <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-blue"></i> Info@Pathilholidays.com</div>
+                    </div>
+                </div>
+
+                <!-- Places Verbatim Images Box -->
+                <div>
+                    <h4 class="text-white font-serif font-bold text-sm mb-6 tracking-wide uppercase">Top Places</h4>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div onclick="switchServiceContext('travel'); filterTravel('nepal')" class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-800 cursor-pointer border border-slate-850">
+                            <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?q=80&w=400&auto=format&fit=crop" alt="Nepal destination" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                            <span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] font-bold text-white uppercase tracking-wider">Nepal</span>
+                        </div>
+                        <div onclick="switchServiceContext('travel'); filterTravel('india')" class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-800 cursor-pointer border border-slate-850">
+                            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=400&auto=format&fit=crop" alt="India destination" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                            <span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] font-bold text-white uppercase tracking-wider">India</span>
+                        </div>
+                        <div onclick="switchServiceContext('travel'); filterTravel('religious')" class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-800 cursor-pointer border border-slate-850">
+                            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=400&auto=format&fit=crop" alt="Tibet destination" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                            <span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] font-bold text-white uppercase tracking-wider">Tibet</span>
+                        </div>
+                        <div onclick="switchServiceContext('travel')" class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-800 cursor-pointer border border-slate-850">
+                            <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=400&auto=format&fit=crop" alt="Bhutan destination" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                            <span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] font-bold text-white uppercase tracking-wider">Bhutan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic switch helpers -->
+                <div>
+                    <h4 class="text-white font-serif font-bold text-sm mb-6 tracking-wide uppercase">Useful Links</h4>
+                    <ul class="space-y-3 text-xs text-slate-400 font-light">
+                        <li><button onclick="switchServiceContext('travel')" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i> Curated Travel Packages</button></li>
+                        <li><button onclick="switchServiceContext('hotels')" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i> Resorts & Boutique Hotels</button></li>
+                        <li><button onclick="switchServiceContext('cabs')" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i> Self-Driving & Airport Cabs</button></li>
+                        <li><button onclick="switchServiceContext('airlines')" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i> Domestic Flight Bookings</button></li>
+                        <li><a href="#contact-section" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i> Plan a Custom Journey</a></li>
+                    </ul>
+                </div>
+
+                <!-- Subscription block -->
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-white font-serif font-bold text-sm mb-4 tracking-wide uppercase">Subscribe</h4>
+                        <p class="text-[11px] text-slate-400 font-light mb-4">Join our community newsletter to receive secret travel deals and Himalayan itinerary updates.</p>
+                        <form class="flex" onsubmit="event.preventDefault(); showCustomToast('Subscribed Successfully!', 'bell', 'travel')">
+                            <input type="email" required placeholder="Email Address" class="bg-slate-900 border border-slate-850 rounded-l-xl px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-brand-blue w-full text-white">
+                            <button type="submit" class="btn-primary font-bold px-4 rounded-r-xl h-full">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom legal -->
+            <div class="border-t border-slate-900 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-slate-500">
+                <p>&copy; 2026 Pathil Holidays. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-slate-900 text-white shadow-lg items-center justify-center hover:scale-110 transition-all duration-300 border border-slate-700 opacity-0 pointer-events-none translate-y-2 hidden" aria-label="Back to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- JAVASCRIPT GLOBAL LOGIC -->
+    <script>
+        // Setup Lucide Icons
+        lucide.createIcons();
+
+        // Dark mode implementation with persistence
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('pathil-theme', isDark ? 'dark' : 'light');
+            showCustomToast(isDark ? 'Dark mode enabled' : 'Light mode enabled', isDark ? 'moon' : 'sun', 'travel');
+        }
+
+        // Hero background slider
+        let heroSlideIndex = 0;
+        let heroSlideTimer = null;
+        const HERO_SLIDE_COUNT = 4;
+        const HERO_AUTO_MS = 5500;
+
+        function goToHeroSlide(index) {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-slider-dot');
+            if (!slides.length) return;
+
+            heroSlideIndex = ((index % HERO_SLIDE_COUNT) + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT;
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('is-active', i === heroSlideIndex);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('is-active', i === heroSlideIndex);
+                dot.setAttribute('aria-selected', i === heroSlideIndex ? 'true' : 'false');
+            });
+        }
+
+        function nextHeroSlide() {
+            goToHeroSlide(heroSlideIndex + 1);
+            resetHeroAutoplay();
+        }
+
+        function prevHeroSlide() {
+            goToHeroSlide(heroSlideIndex - 1);
+            resetHeroAutoplay();
+        }
+
+        function resetHeroAutoplay() {
+            if (heroSlideTimer) clearInterval(heroSlideTimer);
+            heroSlideTimer = setInterval(() => goToHeroSlide(heroSlideIndex + 1), HERO_AUTO_MS);
+        }
+
+        function initHeroSlider() {
+            const slider = document.getElementById('hero-slider');
+            if (!slider) return;
+
+            goToHeroSlide(0);
+            resetHeroAutoplay();
+
+            slider.addEventListener('mouseenter', () => {
+                if (heroSlideTimer) clearInterval(heroSlideTimer);
+            });
+            slider.addEventListener('mouseleave', resetHeroAutoplay);
+        }
+
+        // Active State of Core Service
+        let currentServiceContext = 'travel';
+
+        // Curated Unsplash photography — all images load from CDN (no local files needed)
+        const PHOTOS = {
+            heroEverest:      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=85&w=1920&h=900&fit=crop&crop=entropy&auto=format',
+            everestTrek:      'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?q=80&w=800&auto=format&fit=crop',
+            annapurna:        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800&auto=format&fit=crop',
+            kathmandu:        'https://images.unsplash.com/photo-1580636500333-b2bb4cd0f063?q=80&w=800&auto=format&fit=crop',
+            chitwanJungle:    'https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=800&auto=format&fit=crop',
+            tajMahal:         'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=800&auto=format&fit=crop',
+            tibetTemple:      'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800&auto=format&fit=crop',
+            pokharaLake:      'https://images.unsplash.com/photo-1501785888041-af3ba6b0c0b9?q=80&w=800&auto=format&fit=crop',
+            bhutan:           'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=800&auto=format&fit=crop',
+            muktinath:        'https://images.unsplash.com/photo-1580636500333-b2bb4cd0f063?q=80&w=800&auto=format&fit=crop',
+            varanasi:         'https://images.unsplash.com/photo-1561361513-0992a1e02f4b?q=80&w=800&auto=format&fit=crop',
+            kailash:          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop',
+            heritageHotel:    'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop',
+            mountainResort:   'https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=800&auto=format&fit=crop',
+            jungleLodge:      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=800&auto=format&fit=crop',
+            lakesideInn:      'https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=800&auto=format&fit=crop',
+            suv4x4:           'https://images.unsplash.com/photo-1519641471654-76ce8877d872?q=80&w=800&auto=format&fit=crop',
+            sedan:            'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=800&auto=format&fit=crop',
+            airportLimo:      'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800&auto=format&fit=crop',
+            domesticFlight:   'https://images.unsplash.com/photo-1436491865332-7a61aecb4c35?q=80&w=800&auto=format&fit=crop',
+            internationalFlight: 'https://images.unsplash.com/photo-1438975083297-2750590b00a8?q=80&w=800&auto=format&fit=crop',
+            testimonial:      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop',
+            fallback:         'https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=800&auto=format&fit=crop',
+        };
+
+        // Full Database of Travel items (using local variables)
+        const mockDatabase = {
+            travel: [
+                {
+                    id: 'pack_1',
+                    category: 'nepal',
+                    tag: 'group',
+                    title: 'Everest Base Camp Trek',
+                    image: PHOTOS.everestTrek,
+                    price: 1500,
+                    oldPrice: 1750,
+                    rating: 4.9,
+                    duration: '13 Nights / 14 Days',
+                    loc: 'Nepal',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Flexible'
+                },
+                {
+                    id: 'pack_2',
+                    category: 'nepal',
+                    tag: 'group',
+                    title: 'Kathmandu Reset Weekend',
+                    image: PHOTOS.kathmandu,
+                    price: 300,
+                    oldPrice: 0,
+                    rating: 4.8,
+                    duration: '1 Night / 2 Days',
+                    loc: 'Nepal',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Flexible'
+                },
+                {
+                    id: 'pack_3',
+                    category: 'nepal',
+                    tag: 'group',
+                    title: 'Chitwan Nature Escape',
+                    image: PHOTOS.chitwanJungle,
+                    price: 300,
+                    oldPrice: 0,
+                    rating: 4.7,
+                    duration: '2 Nights / 3 Days',
+                    loc: 'Nepal',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Flexible'
+                },
+                {
+                    id: 'pack_4',
+                    category: 'india',
+                    tag: 'group',
+                    title: 'Golden Triangle',
+                    image: PHOTOS.tajMahal,
+                    price: 800,
+                    oldPrice: 0,
+                    rating: 4.9,
+                    duration: '5 Nights / 6 Days',
+                    loc: 'India',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Max guests'
+                }
+            ],
+            religious: [
+                {
+                    id: 'religious_1',
+                    category: 'religious',
+                    tag: 'religious',
+                    title: 'Kailash Aerial Darshan',
+                    image: PHOTOS.kailash,
+                    price: 550,
+                    oldPrice: 0,
+                    rating: 4.9,
+                    duration: '2 Nights / 3 Days',
+                    loc: 'Nepal',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Flexible'
+                },
+                {
+                    id: 'religious_2',
+                    category: 'religious',
+                    tag: 'religious',
+                    title: 'Muktinath Yatra',
+                    image: PHOTOS.muktinath,
+                    price: 500,
+                    oldPrice: 0,
+                    rating: 4.8,
+                    duration: '4 Nights / 5 Days',
+                    loc: 'Nepal',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Flexible'
+                },
+                {
+                    id: 'religious_3',
+                    category: 'religious',
+                    tag: 'religious',
+                    title: 'Varanasi Spiritual Journey',
+                    image: PHOTOS.varanasi,
+                    price: 600,
+                    oldPrice: 0,
+                    rating: 4.7,
+                    duration: '4 Nights / 5 Days',
+                    loc: 'India',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Flexible'
+                },
+                {
+                    id: 'religious_4',
+                    category: 'religious',
+                    tag: 'religious',
+                    title: 'Golden Triangle with Varanasi',
+                    image: PHOTOS.tajMahal,
+                    price: 700,
+                    oldPrice: 0,
+                    rating: 4.9,
+                    duration: '8 Nights / 9 Days',
+                    loc: 'India',
+                    amenity1: 'Experience',
+                    amenity2: 'Inclusion',
+                    amenity3: 'Flexible'
+                }
+            ],
+            hotels: [
+                {
+                    id: 'hotel_1',
+                    category: 'heritage',
+                    title: "Dwarika's Heritage Resort",
+                    image: PHOTOS.heritageHotel,
+                    price: 450,
+                    rating: 5.0,
+                    duration: 'Boutique Heritage',
+                    loc: 'Kathmandu, Nepal',
+                    amenity1: 'Hot Shower',
+                    amenity2: 'Breakfast',
+                    amenity3: 'Free WiFi'
+                },
+                {
+                    id: 'hotel_2',
+                    category: 'resorts',
+                    title: 'Pokhara Mountain Resort & Spa',
+                    image: PHOTOS.mountainResort,
+                    price: 250,
+                    rating: 4.9,
+                    duration: 'Luxury Mountain',
+                    loc: 'Pokhara, Nepal',
+                    amenity1: 'Hot Shower',
+                    amenity2: 'Breakfast',
+                    amenity3: 'Heated Pool'
+                },
+                {
+                    id: 'hotel_3',
+                    category: 'homestays',
+                    title: 'Tiger Tops Organic Villa',
+                    image: PHOTOS.jungleLodge,
+                    price: 180,
+                    rating: 4.8,
+                    duration: 'Nature Lodge',
+                    loc: 'Chitwan, Nepal',
+                    amenity1: 'Hot Shower',
+                    amenity2: 'Full Meals',
+                    amenity3: 'Jungle Tour'
+                },
+                {
+                    id: 'hotel_4',
+                    category: 'budget',
+                    title: 'Heritage Inn Pokhara',
+                    image: PHOTOS.lakesideInn,
+                    price: 65,
+                    rating: 4.6,
+                    duration: 'Budget Comfort',
+                    loc: 'Pokhara Lakeshore',
+                    amenity1: 'Hot Shower',
+                    amenity2: 'Free WiFi',
+                    amenity3: 'Lakeside'
+                }
+            ],
+            cabs: [
+                {
+                    id: 'cab_1',
+                    category: 'self',
+                    title: 'Mahindra Scorpio 4x4 SUV',
+                    image: PHOTOS.suv4x4,
+                    price: 120,
+                    rating: 4.9,
+                    duration: 'Self-Driving Daily',
+                    loc: 'Kathmandu / Pokhara',
+                    amenity1: 'Unlim. Km',
+                    amenity2: 'GPS Tracker',
+                    amenity3: 'Full Insurance'
+                },
+                {
+                    id: 'cab_2',
+                    category: 'chauffeur',
+                    title: 'Toyota Sedan Highway Cruiser',
+                    image: PHOTOS.sedan,
+                    price: 85,
+                    rating: 4.8,
+                    duration: 'Chauffeur Driven',
+                    loc: 'All Highway routes',
+                    amenity1: 'Pro Driver',
+                    amenity2: 'Water Bottle',
+                    amenity3: 'AC vehicle'
+                },
+                {
+                    id: 'cab_3',
+                    category: 'airport',
+                    title: 'Premium Sedan Airport Transfer',
+                    image: PHOTOS.airportLimo,
+                    price: 35,
+                    rating: 4.7,
+                    duration: 'One-way Fix Rate',
+                    loc: 'KTM Airport Pickup',
+                    amenity1: 'Pro Driver',
+                    amenity2: 'Meet & Greet',
+                    amenity3: 'Luggage help'
+                }
+            ],
+            airlines: [
+                {
+                    id: 'flight_1',
+                    category: 'domestic',
+                    title: 'Yeti Airlines: KTM to PKR Route',
+                    image: PHOTOS.domesticFlight,
+                    price: 80,
+                    rating: 4.9,
+                    duration: 'Domestic flight',
+                    loc: 'Kathmandu ⇄ Pokhara',
+                    amenity1: 'Fast Track',
+                    amenity2: '15kg Luggage',
+                    amenity3: 'Window Seat'
+                },
+                {
+                    id: 'flight_2',
+                    category: 'international',
+                    title: 'Nepal Airlines: KTM to DEL Route',
+                    image: PHOTOS.internationalFlight,
+                    price: 190,
+                    rating: 4.8,
+                    duration: 'International Flight',
+                    loc: 'Kathmandu ⇄ New Delhi',
+                    amenity1: 'Hot Meals',
+                    amenity2: '30kg Luggage',
+                    amenity3: 'Comfy Seat'
+                }
+            ]
+        };
+
+        // Itinerary State & Custom Cart Calculations
+        let selectedBasePackage = {
+            id: 'pack_1',
+            title: 'Everest Base Camp Trek',
+            cost: 1500
+        };
+
+        // Switch Main Service Category (Morphic Header/Navbar trigger)
+        function switchServiceContext(context) {
+            currentServiceContext = context;
+
+            // Highlight active navbar context buttons using custom brand blue
+            const categories = ['travel', 'hotels', 'cabs', 'airlines'];
+            categories.forEach(cat => {
+                const button = document.getElementById(`core-tab-${cat}`);
+                const subNav = document.getElementById(`sub-nav-${cat}`);
+                if (button) {
+                    if (cat === context) {
+                        button.className = `flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 bg-white dark:bg-slate-700 shadow-sm text-brand-blue dark:text-white`;
+                    } else {
+                        button.className = "nav-tab-inactive flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm transition-all duration-300 hover:text-brand-blue dark:hover:text-white";
+                    }
+                }
+                // Toggle sub-navigation bar
+                if (subNav) {
+                    if (cat === context) {
+                        subNav.classList.remove('hidden');
+                    } else {
+                        subNav.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Adjust Hero visuals & search widget based on the active service context
+            const heroBadge = document.getElementById('hero-badge');
+            const heroHeading = document.getElementById('hero-heading');
+            const heroSubtext = document.getElementById('hero-subtext');
+            const searchBtn = document.getElementById('widget-search-btn');
+            const religiousSection = document.getElementById('religious-travel-section');
+
+            // Keep clean unified blue class on search button
+            searchBtn.className = "btn-primary w-full h-11 rounded-full text-xs hover:scale-[1.02] flex items-center justify-center gap-1.5 px-4";
+
+            if (context === 'travel') {
+                heroBadge.innerHTML = `<i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Pathil Holidays`;
+                heroHeading.innerHTML = `BOOK YOUR <span class="text-amber-400 italic font-normal">TRAVEL</span>`;
+                heroSubtext.textContent = "Explore our premium handpicked travel itineraries. Add lodgings and transit to bundle more savings instantly.";
+                religiousSection.classList.remove('hidden');
+
+                // Adjust Input Field Placeholders
+                document.getElementById('input-lbl-1').textContent = "Tour Destination";
+                document.getElementById('input-field-1').placeholder = "e.g. Everest, Pokhara, Chitwan...";
+                document.getElementById('input-lbl-2').textContent = "Departure Date";
+                document.getElementById('input-lbl-3').textContent = "Group Size";
+            } else {
+                religiousSection.classList.add('hidden');
+
+                if (context === 'hotels') {
+                    heroBadge.innerHTML = `<i data-lucide="hotel" class="w-3 h-3 text-amber-400"></i> Best Price Hotel Guarantee`;
+                    heroHeading.innerHTML = `FIND PREMIUM <span class="text-amber-400 italic font-normal">RESORTS & HOTELS</span>`;
+                    heroSubtext.textContent = "Browse verified boutique lodges, mountain spas, and scenic homestays with direct wholesale deals.";
+
+                    document.getElementById('input-lbl-1').textContent = "City / Hotel Name";
+                    document.getElementById('input-field-1').placeholder = "e.g. Dwarika's, Pokhara Resorts...";
+                    document.getElementById('input-lbl-2').textContent = "Check-In Date";
+                    document.getElementById('input-lbl-3').textContent = "Room Count";
+                } else if (context === 'cabs') {
+                    heroBadge.innerHTML = `<i data-lucide="car" class="w-3 h-3 text-amber-400"></i> Premium Fleet Delivery`;
+                    heroHeading.innerHTML = `RENT MODERN <span class="text-amber-400 italic font-normal">CABS & SUVS</span>`;
+                    heroSubtext.textContent = "Unlock fully insured 4x4 SUVs, chauffeured sedan transfers, and direct airport pickups.";
+
+                    document.getElementById('input-lbl-1').textContent = "Pick-Up Spot";
+                    document.getElementById('input-field-1').placeholder = "Airport, Hotel or Landmark...";
+                    document.getElementById('input-lbl-2').textContent = "Pick-Up Date";
+                    document.getElementById('input-lbl-3').textContent = "Cab Type";
+                } else if (context === 'airlines') {
+                    heroBadge.innerHTML = `<i data-lucide="plane" class="w-3 h-3 text-amber-400"></i> Fast E-Ticketing System`;
+                    heroHeading.innerHTML = `BOOK SCENIC <span class="text-amber-400 italic font-normal">DOMESTIC FLIGHTS</span>`;
+                    heroSubtext.textContent = "Compare ticketing for Yeti Airlines, Buddha Air, Lukla mountain clears, and world airline carriers.";
+
+                    document.getElementById('input-lbl-1').textContent = "Destination Airport";
+                    document.getElementById('input-field-1').placeholder = "e.g. Lukla (LUA), Pokhara (PKR)...";
+                    document.getElementById('input-lbl-2').textContent = "Departure Date";
+                    document.getElementById('input-lbl-3').textContent = "Seat Class";
+                }
+            }
+
+            renderActiveContextListings();
+            lucide.createIcons();
+        }
+
+        // Filter Handlers inside sub-navbars
+        function filterTravel(category) {
+            updateSubnavVisuals('sub-nav-travel', event.target);
+            const list = category === 'all' ? mockDatabase.travel : mockDatabase.travel.filter(item => item.category === category);
+            renderGrid(list, 'travel', 'listings-grid');
+
+            const relList = category === 'all' ? mockDatabase.religious : mockDatabase.religious.filter(item => item.category === category);
+            renderGrid(relList, 'travel', 'religious-listings-grid');
+        }
+
+        function filterHotels(category) {
+            updateSubnavVisuals('sub-nav-hotels', event.target);
+            const list = category === 'all' ? mockDatabase.hotels : mockDatabase.hotels.filter(item => item.category === category);
+            renderGrid(list, 'hotels', 'listings-grid');
+        }
+
+        function filterCabs(category) {
+            updateSubnavVisuals('sub-nav-cabs', event.target);
+            const list = category === 'all' ? mockDatabase.cabs : mockDatabase.cabs.filter(item => item.category === category);
+            renderGrid(list, 'cabs', 'listings-grid');
+        }
+
+        function filterFlights(category) {
+            updateSubnavVisuals('sub-nav-airlines', event.target);
+            const list = category === 'all' ? mockDatabase.airlines : mockDatabase.airlines.filter(item => item.category === category);
+            renderGrid(list, 'airlines', 'listings-grid');
+        }
+
+        // Keep active styling on sub-nav links cleanly with unified brand indicator
+        function updateSubnavVisuals(subNavId, targetNode) {
+            const container = document.getElementById(subNavId);
+            if (!container || !targetNode) return;
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.className = "nav-sub-link hover:text-brand-blue dark:hover:text-white transition-colors py-1";
+            });
+            targetNode.className = "nav-sub-link-active hover:text-brand-blue dark:hover:text-white transition-colors py-1 border-b-2 border-brand-blue";
+        }
+
+        // Main Grid Compiler logic
+        function renderActiveContextListings() {
+            const title = document.getElementById('listing-context-title');
+            const desc = document.getElementById('listing-context-desc');
+            const colorBar = document.getElementById('listing-context-bar');
+
+            colorBar.className = "w-14 h-1 mx-auto mt-4 rounded-full bg-brand-blue transition-colors duration-300";
+
+            if (currentServiceContext === 'travel') {
+                title.textContent = "Our Most Popular Travel Packages";
+                desc.textContent = "Discover handpicked travel experiences designed for comfort, adventure, and memorable journeys.";
+                renderGrid(mockDatabase.travel, 'travel', 'listings-grid');
+                renderGrid(mockDatabase.religious, 'travel', 'religious-listings-grid');
+            } else {
+                if (currentServiceContext === 'hotels') {
+                    title.textContent = "Boutique Heritage & Resorts";
+                    desc.textContent = "Enjoy zero middleman fees on luxury spas, wilderness hideouts, and lakeside rooms.";
+                    renderGrid(mockDatabase.hotels, 'hotels', 'listings-grid');
+                } else if (currentServiceContext === 'cabs') {
+                    title.textContent = "Rent Stands & Private Cabs";
+                    desc.textContent = "Modern SUVs and certified chauffeurs. Unlimited distance options and 24/7 delivery support.";
+                    renderGrid(mockDatabase.cabs, 'cabs', 'listings-grid');
+                } else if (currentServiceContext === 'airlines') {
+                    title.textContent = "Flights & Peak Charters";
+                    desc.textContent = "Instantly secure Lukla charters, Pokhara shuttles, or international connect classes.";
+                    renderGrid(mockDatabase.airlines, 'airlines', 'listings-grid');
+                }
+            }
+        }
+
+        const CARDS_PER_SLIDE = 3;
+        const carouselState = {};
+
+        function chunkArray(arr, size) {
+            const chunks = [];
+            for (let i = 0; i < arr.length; i += size) {
+                chunks.push(arr.slice(i, i + size));
+            }
+            return chunks;
+        }
+
+        function slideCarousel(trackId, direction) {
+            const state = carouselState[trackId];
+            if (!state || state.total <= 1) return;
+            state.page = Math.max(0, Math.min(state.total - 1, state.page + direction));
+            updateCarouselUI(trackId);
+        }
+
+        function updateCarouselUI(trackId) {
+            const track = document.getElementById(trackId);
+            if (!track) return;
+            const state = carouselState[trackId] || { page: 0, total: 0 };
+            const wrapper = track.closest('.package-carousel-wrapper');
+            if (!wrapper) return;
+
+            track.style.transform = `translateX(-${state.page * 100}%)`;
+
+            const prevBtn = wrapper.querySelector('.carousel-prev');
+            const nextBtn = wrapper.querySelector('.carousel-next');
+            const indicator = wrapper.querySelector('.carousel-indicator');
+            const controls = wrapper.querySelector('.package-carousel-controls');
+
+            if (prevBtn) prevBtn.disabled = state.page <= 0;
+            if (nextBtn) nextBtn.disabled = state.page >= state.total - 1;
+            if (indicator) indicator.textContent = `${state.page + 1} / ${Math.max(state.total, 1)}`;
+            if (controls) controls.classList.toggle('hidden', state.total <= 1);
+        }
+
+        function initCarousel(trackId, slideCount) {
+            carouselState[trackId] = { page: 0, total: slideCount };
+            const track = document.getElementById(trackId);
+            if (track) track.style.transform = 'translateX(0)';
+            updateCarouselUI(trackId);
+        }
+
+        // Map amenity labels to contextual Lucide icons for card quick-stats
+        function getAmenityMeta(label) {
+            const lower = (label || '').toLowerCase();
+            if (lower.includes('experience')) return { icon: 'check-circle-2', title: 'Experience' };
+            if (lower.includes('inclusion')) return { icon: 'plus-circle', title: 'Inclusion' };
+            if (lower.includes('max') || lower.includes('guest') || lower.includes('flexible')) return { icon: 'shield-check', title: lower.includes('max') ? 'Max guests' : label };
+            if (lower.includes('shower') || lower.includes('wifi') || lower.includes('pool') || lower.includes('meal')) return { icon: 'sparkles', title: label };
+            if (lower.includes('driver') || lower.includes('insurance') || lower.includes('gps')) return { icon: 'shield-check', title: label };
+            if (lower.includes('luggage') || lower.includes('seat') || lower.includes('track')) return { icon: 'plane', title: label };
+            return { icon: 'check-circle-2', title: label };
+        }
+
+        function buildPackageCard(item, contextType) {
+            const itemOldPrice = item.oldPrice
+                ? `<span class="text-xs text-rose-400/90 line-through font-medium mr-2.5">Rs. ${item.oldPrice}</span>`
+                : '';
+            const itemOldTag = item.id === 'pack_1' ? `
+                <span class="glow-badge absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-white text-[9px] font-extrabold uppercase tracking-widest">
+                    <i data-lucide="flame" class="w-3 h-3"></i> Hot Sale!
+                </span>` : '';
+
+            const amenity1 = getAmenityMeta(item.amenity1);
+            const amenity2 = getAmenityMeta(item.amenity2);
+            const amenity3 = getAmenityMeta(item.amenity3);
+
+            const statCell = (meta) => `
+                <div class="package-card-stat">
+                    <i data-lucide="${meta.icon}" class="w-3.5 h-3.5 text-slate-900 dark:text-slate-100 shrink-0"></i>
+                    <span class="text-[9px] font-medium text-slate-500 dark:text-slate-400 leading-none truncate">${meta.title}</span>
+                </div>`;
+
+            const card = document.createElement('div');
+            card.className = 'group package-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden floating-card-shadow flex flex-col h-full w-full';
+            card.innerHTML = `
+                <div class="package-card-body">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-slate-100 dark:bg-slate-800 shrink-0">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" onerror="this.src='${PHOTOS.fallback}'">
+                        ${itemOldTag}
+                    </div>
+                    <div class="px-5 pt-4 pb-1 flex flex-col flex-1">
+                        <div class="package-card-meta flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+                            <span class="truncate">${item.loc}</span>
+                            <span class="text-slate-300 dark:text-slate-600 shrink-0">•</span>
+                            <span class="truncate">${item.duration}</span>
+                        </div>
+                        <h3 class="package-card-title">${item.title}</h3>
+                    </div>
+                </div>
+                <div class="px-5 pb-4 mt-auto shrink-0">
+                    <div class="pt-3 border-t border-slate-100/80 dark:border-slate-800/60 flex justify-between items-center gap-3">
+                        <div>
+                            <span class="block text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.16em] leading-none mb-1">Per Person</span>
+                            <div class="flex items-baseline">
+                                ${itemOldPrice}
+                                <span class="text-lg font-extrabold text-slate-950 dark:text-white tracking-tight">Rs. ${item.price}</span>
+                            </div>
+                        </div>
+                        <button onclick="triggerProductCustomize('${item.id}', '${item.title}', ${item.price}, '${contextType}')" class="book-now-card rounded-xl text-[11px] uppercase flex items-center gap-1.5 shrink-0">
+                            Book Now <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 mt-3 pt-3 border-t border-slate-100/80 dark:border-slate-800/60">
+                        ${statCell(amenity1)}
+                        ${statCell(amenity2)}
+                        ${statCell(amenity3)}
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Render packages as carousel slides (3 cards per row, max 1 row visible)
+        function renderGrid(list, contextType, targetGridId) {
+            const track = document.getElementById(targetGridId);
+            if (!track) return;
+            track.innerHTML = '';
+
+            const wrapper = track.closest('.package-carousel-wrapper');
+
+            if (list.length === 0) {
+                track.innerHTML = `
+                    <div class="package-carousel-slide min-w-full">
+                        <div class="text-center py-12">
+                            <i data-lucide="info" class="w-10 h-10 text-slate-300 mx-auto mb-4"></i>
+                            <p class="text-slate-400 font-medium text-sm">No active properties or routes match your select filters.</p>
+                        </div>
+                    </div>
+                `;
+                if (wrapper) wrapper.querySelector('.package-carousel-controls')?.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            const slides = chunkArray(list, CARDS_PER_SLIDE);
+            slides.forEach(slideItems => {
+                const slide = document.createElement('div');
+                slide.className = 'package-carousel-slide';
+
+                slideItems.forEach(item => {
+                    const slot = document.createElement('div');
+                    slot.className = 'package-carousel-card-slot';
+                    slot.appendChild(buildPackageCard(item, contextType));
+                    slide.appendChild(slot);
+                });
+
+                // Pad incomplete slides so every card keeps equal 1/3 width
+                for (let i = slideItems.length; i < CARDS_PER_SLIDE; i++) {
+                    const spacer = document.createElement('div');
+                    spacer.className = 'package-carousel-card-slot is-spacer';
+                    spacer.setAttribute('aria-hidden', 'true');
+                    slide.appendChild(spacer);
+                }
+
+                track.appendChild(slide);
+            });
+
+            initCarousel(targetGridId, slides.length);
+            lucide.createIcons();
+        }
+
+        // Book Now - lightweight confirmation toast (itinerary builder removed)
+        function triggerProductCustomize(id, title, price, context) {
+            selectedBasePackage.id = id;
+            selectedBasePackage.title = title;
+            selectedBasePackage.cost = price;
+            showCustomToast(`Selected ${title} — Rs. ${price}`, 'check', context || 'travel');
+        }
+
+        // Show context-aware custom toast notification
+        function showCustomToast(message, iconName, category = 'travel') {
+            const toast = document.getElementById('toast');
+            const iconBg = document.getElementById('toast-icon-bg');
+            const msgSpan = document.getElementById('toast-message');
+
+            msgSpan.textContent = message;
+
+            iconBg.className = "p-1 rounded-lg text-white bg-brand-blue";
+            iconBg.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-[-20px]', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-20px]', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+        }
+
+        // Handle core Hero Search widget submission
+        function handleWidgetSearch(event) {
+            event.preventDefault();
+            const destinationVal = document.getElementById('input-field-1').value;
+            const dateVal = document.getElementById('input-field-2').value;
+
+            if (!destinationVal || !dateVal) {
+                showCustomToast("Please select destinations and dates properly!", 'info', 'travel');
+                return;
+            }
+
+            showCustomToast(`Searching active ${currentServiceContext.toUpperCase()} to ${destinationVal} on ${dateVal}`, 'search', currentServiceContext);
+        }
+
+        // Initialize lists and dropdown selectors on window launch
+        function updateBackToTopVisibility() {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            const show = window.scrollY > 280;
+            if (show) {
+                btn.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'translate-y-2');
+                btn.classList.add('flex');
+            } else {
+                btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                btn.classList.remove('flex');
+                // Keep layout clean once faded
+                setTimeout(() => {
+                    if (window.scrollY <= 280) btn.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        window.onload = function() {
+            initHeroSlider();
+            switchServiceContext('travel');
+            lucide.createIcons();
+            updateBackToTopVisibility();
+            window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+        };
+    </script>
+</body>
+</html>
